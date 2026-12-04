@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "DataShadow Web",
+  "verifiedAt": "2026-12-04",
+  "standardReferences": [
+    "OWASP ASVS 5.0.0 Level 2 (applicable controls)",
+    "OWASP API Security Top 10 (2023)"
+  ],
+  "controls": [
+    {
+      "id": "SEC-01",
+      "category": "Secret Management",
+      "requirement": "No secrets in source control, frontend bundles, or .env.example; startup secret validation",
+      "implementationFiles": [".gitignore", ".env.example", "apps/api/src/config.ts"],
+      "verificationMethods": ["npm run security:scan", "tests/security/security.test.ts"],
+      "status": "Implemented and verified",
+      "limitations": "Gitleaks binary not installed locally; configured in .github/workflows/security.yml for CI"
+    },
+    {
+      "id": "SEC-02",
+      "category": "Input Validation",
+      "requirement": "Strict schema validation rejecting unknown or unminimized properties",
+      "implementationFiles": ["packages/contracts/src/index.ts", "apps/api/src/routes/compute.ts"],
+      "verificationMethods": ["tests/privacy/privacy-boundaries.test.ts"],
+      "status": "Implemented and verified",
+      "limitations": "None observed within defined v1 endpoints"
+    },
+    {
+      "id": "SEC-03",
+      "category": "Authentication & Password Storage",
+      "requirement": "Salted scrypt (N=32768, r=8, p=1) password hashing, timingSafeEqual, and HMAC-SHA-256 session tokens",
+      "implementationFiles": ["apps/api/src/auth.ts", "apps/api/src/routes/auth-account.ts"],
+      "verificationMethods": ["tests/integration/api.test.ts", "tests/security/security.test.ts"],
+      "status": "Implemented and verified",
+      "limitations": "Optional account feature; public demonstration requires no authentication"
+    },
+    {
+      "id": "SEC-04",
+      "category": "CSRF & Session Isolation",
+      "requirement": "HttpOnly + SameSite=Lax cookies, X-CSRF-Token on mutations, server-side ownership scoping",
+      "implementationFiles": ["apps/api/src/auth.ts", "apps/api/src/routes/auth-account.ts"],
+      "verificationMethods": ["tests/security/security.test.ts"],
+      "status": "Implemented and verified",
+      "limitations": "Secure cookie flag requires HTTPS termination in production (Caddyfile)"
+    },
+    {
+      "id": "SEC-05",
+      "category": "Database Security",
+      "requirement": "Parameterized SQL queries and absence of RawPersonalProfiles table",
+      "implementationFiles": ["database/migrations/001_init.sql", "apps/api/src/db.ts"],
+      "verificationMethods": ["tests/privacy/privacy-boundaries.test.ts", "npm run db:migrate"],
+      "status": "Implemented (PGlite verified)",
+      "limitations": "Docker PostgreSQL 16 daemon unavailable on test host; production container DB not live-verified"
+    },
+    {
+      "id": "SEC-06",
+      "category": "Browser Security & Offline Isolation",
+      "requirement": "Helmet CSP/XFO/nosniff/Permissions-Policy and Service Worker cache exclusion for compute/auth/account",
+      "implementationFiles": ["apps/api/src/app.ts", "infrastructure/Caddyfile", "apps/web/public/sw.js"],
+      "verificationMethods": ["tests/security/security.test.ts", "tests/privacy/privacy-boundaries.test.ts", "tests/e2e/datashadow.spec.ts"],
+      "status": "Implemented and verified",
+      "limitations": "Cannot protect against compromised browser extensions or XSS on same origin"
+    },
+    {
+      "id": "SEC-07",
+      "category": "Supply Chain Hygiene",
+      "requirement": "Lockfile pinning, zero known audit vulnerabilities, CycloneDX SBOM",
+      "implementationFiles": ["package-lock.json", "scripts/generate-sbom.mjs", "docs/security/sbom.cdx.json"],
+      "verificationMethods": ["npm audit", "npm run sbom"],
+      "status": "Implemented and verified",
+      "limitations": "Trivy/CodeQL configured in CI; not executed locally"
+    }
+  ]
+}

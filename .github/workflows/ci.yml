@@ -1,0 +1,45 @@
+name: DataShadow CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck & build all workspaces
+        run: npm run typecheck && npm run build
+
+      - name: Run unit, integration, privacy, and security tests
+        run: |
+          npm run test:unit
+          npm run test:integration
+          npm run test:privacy
+          npm run test:security
+
+      - name: Install Playwright Chromium & run E2E + accessibility tests
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:e2e
+
+      - name: Dependency & secret verification
+        run: |
+          npm audit --audit-level=high
+          npm run security:scan
+          npm run sbom

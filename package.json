@@ -1,0 +1,37 @@
+{
+  "name": "datashadow-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DataShadow Web: Browser-first zero-trust personal data architecture",
+  "license": "MIT",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build:libs": "npm run build --workspace=@datashadow/contracts && npm run build --workspace=@datashadow/privacy-engine && npm run build --workspace=@datashadow/policy-engine && npm run build --workspace=@datashadow/computation-engine && npm run build --workspace=@datashadow/design-system",
+    "build": "npm run build:libs && npm run build --workspace=@datashadow/api && npm run build --workspace=@datashadow/web",
+    "dev:api": "npm run dev --workspace=@datashadow/api",
+    "dev:web": "npm run dev --workspace=@datashadow/web",
+    "start:api": "npm run start --workspace=@datashadow/api",
+    "db:migrate": "npm run db:migrate --workspace=@datashadow/api",
+    "db:seed": "npm run db:seed --workspace=@datashadow/api",
+    "typecheck": "npm run build:libs && npm run typecheck --workspace=@datashadow/api && npm run typecheck --workspace=@datashadow/web",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:security": "vitest run tests/security",
+    "test:privacy": "vitest run tests/privacy",
+    "test:e2e": "playwright test",
+    "test:all": "npm run typecheck && vitest run tests/unit tests/integration tests/security tests/privacy && npm run test:e2e",
+    "security:scan": "node scripts/security-scan.mjs",
+    "sbom": "node scripts/generate-sbom.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.51.1",
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "vitest": "^5.1.2"
+  }
+}

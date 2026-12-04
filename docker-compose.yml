@@ -1,0 +1,59 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: datashadow
+      POSTGRES_USER: datashadow_app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_local_postgres_password}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/migrations/001_init.sql:/docker-entrypoint-initdb.d/001_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U datashadow_app -d datashadow"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - internal
+
+  api:
+    build:
+      context: .
+      dockerfile: infrastructure/Dockerfile.api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      API_HOST: 0.0.0.0
+      API_PORT: 3001
+      DATABASE_URL: postgresql://datashadow_app:${POSTGRES_PASSWORD:-change_me_local_postgres_password}@postgres:5432/datashadow
+      SESSION_SECRET: ${SESSION_SECRET:-replace-with-at-least-32-byte-random-hex-secret-for-prod}
+      CORS_ORIGIN: ${CORS_ORIGIN:-https://localhost}
+      COOKIE_SECURE: "true"
+    networks:
+      - internal
+
+  web:
+    build:
+      context: .
+      dockerfile: infrastructure/Dockerfile.web
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./infrastructure/Caddyfile:/etc/caddy/Caddyfile:ro
+    networks:
+      - internal
+
+networks:
+  internal:
+    driver: bridge
+
+volumes:
+  pgdata:

@@ -1,0 +1,126 @@
+:root,
+[data-theme='light'] {
+  --bg-canvas: #F7F8FA;
+  --bg-surface: #FFFFFF;
+  --bg-raised: #F1F4F7;
+  --bg-nav: #101820;
+  --bg-nav-hover: #1B2632;
+  --bg-nav-active: #22303F;
+
+  --text-primary: #17212B;
+  --text-secondary: #475569;
+  --text-muted: #5B6777;
+  --text-on-nav: #F1F5F9;
+  --text-on-nav-muted: #9FB0C2;
+
+  --border-subtle: #DDE3E9;
+  --border-strong: #B8C4D0;
+
+  --accent-primary: #087F75;
+  --accent-primary-hover: #06675F;
+  --accent-on-solid: #FFFFFF;
+  --accent-surface: #E7F4F2;
+  --accent-ink: #065F57;
+
+  --status-warning: #9A630F;
+  --status-warning-bg: #FEF7E6;
+  --status-warning-border: #E5C88B;
+
+  --status-danger: #B42318;
+  --status-danger-bg: #FEF3F2;
+  --status-danger-border: #F3C1BC;
+
+  --status-info: #1D4ED8;
+  --status-info-bg: #EFF6FF;
+  --status-info-border: #BFDBFE;
+
+  --shadow-popover: 0 4px 16px rgba(16, 24, 32, 0.10);
+  --focus-ring: #087F75;
+
+  --font-sans: "Segoe UI", "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  --radius-panel: 8px;
+  --radius-control: 6px;
+  --radius-tag: 4px;
+}
+
+[data-theme='dark'] {
+  --bg-canvas: #0E1318;
+  --bg-surface: #151C24;
+  --bg-raised: #1D2631;
+  --bg-nav: #0A0E12;
+  --bg-nav-hover: #161E27;
+  --bg-nav-active: #1E2936;
+
+  --text-primary: #EEF2F6;
+  --text-secondary: #A9B6C5;
+  --text-muted: #8D9CAD;
+  --text-on-nav: #EEF2F6;
+  --text-on-nav-muted: #8D9CAD;
+
+  --border-subtle: rgba(238, 242, 246, 0.12);
+  --border-strong: rgba(238, 242, 246, 0.24);
+
+  --accent-primary: #14B8A6;
+  --accent-primary-hover: #0D9488;
+  --accent-on-solid: #062825;
+  --accent-surface: rgba(20, 184, 166, 0.14);
+  --accent-ink: #5EEAD4;
+
+  --status-warning: #FBBF24;
+  --status-warning-bg: rgba(245, 158, 11, 0.14);
+  --status-warning-border: rgba(251, 191, 36, 0.35);
+
+  --status-danger: #F87171;
+  --status-danger-bg: rgba(239, 68, 68, 0.14);
+  --status-danger-border: rgba(248, 113, 113, 0.35);
+
+  --status-info: #93C5FD;
+  --status-info-bg: rgba(59, 130, 246, 0.14);
+  --status-info-border: rgba(147, 197, 253, 0.35);
+
+  --shadow-popover: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --focus-ring: #5EEAD4;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

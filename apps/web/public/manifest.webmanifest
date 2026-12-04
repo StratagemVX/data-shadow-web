@@ -1,0 +1,16 @@
+{
+  "name": "DataShadow Web",
+  "short_name": "DataShadow",
+  "description": "Inspect how sensitive information is classified, processed locally, and minimized before transmission.",
+  "start_url": "/lab",
+  "display": "standalone",
+  "background_color": "#F7F8FA",
+  "theme_color": "#101820",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
