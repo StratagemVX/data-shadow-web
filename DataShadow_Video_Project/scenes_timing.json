@@ -1,0 +1,132 @@
+﻿[
+    {
+        "id":  "scene_01",
+        "title":  "Opening Title",
+        "startSec":  0,
+        "endSec":  16.396,
+        "durationSec":  16.396,
+        "subtitle":  "Meet DataShadow Web, a browser-first privacy architecture built for the SpectoV Web Development challenge (SNH-WD-03). Process sensitive information where it belongs, and share only what a computation actually needs.",
+        "spoken":  "Meet Data Shadow Web, a browser-first privacy architecture built for the SpectoV Web Development challenge, project S N H W D zero three. Our goal is simple: process sensitive information where it belongs, and share only what a computation actually needs.",
+        "wav":  "C:\\Users\\cheth\\Downloads\\Sharana\u0027s Project\\DataShadow_Video_Project\\audio\\scene_01.wav"
+    },
+    {
+        "id":  "scene_02",
+        "title":  "Problem and Real-World Context",
+        "startSec":  16.396,
+        "endSec":  44.545,
+        "durationSec":  28.149,
+        "subtitle":  "Centralized designs may transmit a complete profile even when a check only needs part of it. DataShadow challenges unnecessary collection by asking whether the server needs that information at all.",
+        "spoken":  "Consider a website that only needs to check whether someone meets an age requirement. A centralized design might transmit the person\u0027s complete profile, including their name, birth date, email address, and other personal details. Yet the calculation only needs a small part of that information. Unnecessary collection increases data exposure and dependence on server availability. Data Shadow challenges this architectural assumption by asking whether the server needs that information at all.",
+        "wav":  "C:\\Users\\cheth\\Downloads\\Sharana\u0027s Project\\DataShadow_Video_Project\\audio\\scene_02.wav"
+    },
+    {
+        "id":  "scene_03",
+        "title":  "Introducing the Solution",
+        "startSec":  44.545,
+        "endSec":  65.016,
+        "durationSec":  20.471,
+        "subtitle":  "DataShadow classifies sensitive fields in the browser. A deterministic policy engine routes each operation locally, remotely, or as a hybrid, transmitting only approved purpose-specific representations.",
+        "spoken":  "Data Shadow reverses the default approach. Sensitive information is classified directly in the browser. A deterministic policy engine decides whether each supported operation should execute locally, remotely, or through a combination of both. If server processing is required, only an approved, purpose-specific representation is transmitted.",
+        "wav":  "C:\\Users\\cheth\\Downloads\\Sharana\u0027s Project\\DataShadow_Video_Project\\audio\\scene_03.wav"
+    },
+    {
+        "id":  "scene_04",
+        "title":  "Technical Architecture",
+        "startSec":  65.016,
+        "endSec":  103.458,
+        "durationSec":  38.442,
+        "subtitle":  "React, TypeScript, and Vite classify fields into P0-P4 tiers. Web Workers run local calculations; remote calls pass allowlist minimization, Fastify + Zod .strict() validation, and PostgreSQL/PGlite storage before browser reconstruction.",
+        "spoken":  "The frontend uses React, TypeScript, and Vite. Sensitive fields are classified into five levels, from public information to restricted credentials. The computation registry defines approved operations, while the policy engine evaluates sensitivity, connectivity, and sharing permissions. Web Workers perform supported local calculations. Remote requests pass through strict allowlist transformations before reaching the Fastify backend. Zod validates the request independently, and Postgres Q L compatible storage provides approved reference information. The browser then combines the server response with local context to reconstruct the result.",
+        "wav":  "C:\\Users\\cheth\\Downloads\\Sharana\u0027s Project\\DataShadow_Video_Project\\audio\\scene_04.wav"
+    },
+    {
+        "id":  "scene_05",
+        "title":  "Website Walkthrough",
+        "startSec":  103.458,
+        "endSec":  127.053,
+        "durationSec":  23.595,
+        "subtitle":  "The Privacy Lab makes classification, execution decisions, network requests, and reconstructed results visible. Additional views cover policies, architecture, offline behavior, and security assurance without mandatory login.",
+        "spoken":  "The application provides a guided workspace for understanding and controlling personal data processing. Its Privacy Lab makes classification, execution decisions, network requests, and reconstructed results visible. Additional sections explain privacy policies, architecture, offline behavior, and security verification. The core demonstration works without requiring users to create an account.",
+        "wav":  "C:\\Users\\cheth\\Downloads\\Sharana\u0027s Project\\DataShadow_Video_Project\\audio\\scene_05.wav"
+    },
+    {
+        "id":  "scene_06",
+        "title":  "Local Computation Demonstration",
+        "startSec":  127.053,
+        "endSec":  156.452,
+        "durationSec":  29.399,
+        "subtitle":  "Local eligibility checking classifies the synthetic profile and runs inside a browser Web Worker. Network inspection confirms 0 B of outbound computation API payload.",
+        "spoken":  "Our first demonstration is local eligibility checking. The browser receives a synthetic personal profile and identifies its sensitive fields. Because the calculation can be completed entirely on the device, the policy engine selects local execution. The Web Worker calculates the result without sending the personal profile to the server. The network inspection confirms that this operation produces zero bytes of computation A P I payload. The result remains available without unnecessary server processing.",
+        "wav":  "C:\\Users\\cheth\\Downloads\\Sharana\u0027s Project\\DataShadow_Video_Project\\audio\\scene_06.wav"
+    },
+    {
+        "id":  "scene_07",
+        "title":  "Minimized Remote Computation",
+        "startSec":  156.452,
+        "endSec":  186.92,
+        "durationSec":  30.468,
+        "subtitle":  "Minimized remote recommendations convert profile details into age band, broad region, and interests (187 B), excluding direct identifiers. The browser personalizes returned public resources locally.",
+        "spoken":  "Some operations require information that exists on a server. In this recommendation example, the browser converts relevant profile details into broader categories, such as an age band, a region, and selected interests. Direct identifiers are excluded from the approved request. The backend validates the minimized one hundred eighty seven byte payload and retrieves matching public resources. The browser then personalizes the response using information retained locally, preserving functionality without sending the complete profile.",
+        "wav":  "C:\\Users\\cheth\\Downloads\\Sharana\u0027s Project\\DataShadow_Video_Project\\audio\\scene_07.wav"
+    },
+    {
+        "id":  "scene_08",
+        "title":  "Hybrid Computation and Reconstruction",
+        "startSec":  186.92,
+        "endSec":  214.643,
+        "durationSec":  27.723,
+        "subtitle":  "Hybrid computation keeps synthetic income and savings on-device while fetching public regional coefficients (158 B). The browser calculates Target reserve = Income x Multiplier x Regional index locally.",
+        "spoken":  "The third demonstration shows hybrid computation. Private numerical inputs such as synthetic monthly income and savings remain inside the browser, while the backend supplies public regional reference coefficients. The browser combines both components locally to reconstruct the target reserve estimate. The server does not need the user\u0027s private income or savings values for this supported operation. This separation demonstrates how a personalized result can be produced without centralizing all inputs.",
+        "wav":  "C:\\Users\\cheth\\Downloads\\Sharana\u0027s Project\\DataShadow_Video_Project\\audio\\scene_08.wav"
+    },
+    {
+        "id":  "scene_09",
+        "title":  "Offline Functionality and Blocked Transmission",
+        "startSec":  214.643,
+        "endSec":  240.147,
+        "durationSec":  25.504,
+        "subtitle":  "Offline mode keeps supported local computations running while remote operations defer cleanly. Blocked policy rules stop disallowed raw profile exports at 0 B.",
+        "spoken":  "Data Shadow also addresses restricted connectivity. After the application has loaded, supported local computations continue when the network becomes unavailable. Remote-dependent operations clearly report their deferred state instead of fabricating successful results. The privacy policy also blocks disallowed raw profile exports at zero bytes. Connectivity problems do not silently weaken the application\u0027s privacy requirements.",
+        "wav":  "C:\\Users\\cheth\\Downloads\\Sharana\u0027s Project\\DataShadow_Video_Project\\audio\\scene_09.wav"
+    },
+    {
+        "id":  "scene_10",
+        "title":  "Security and Verification",
+        "startSec":  240.147,
+        "endSec":  270.545,
+        "durationSec":  30.398,
+        "subtitle":  "Security controls combine Zod .strict() validation, scrypt/CSRF session protections, restricted SW caching, and automated privacy tests, while transparently distinguishing verified from planned controls.",
+        "spoken":  "The security architecture uses independent backend validation, explicit outbound schemas, restricted Service Worker caching, and server-side access controls where applicable. Privacy tests inspect whether prohibited synthetic fields appear in computation requests. Security verification records distinguish implemented controls from unverified or planned protections. Data Shadow reduces unnecessary exposure, while transparently documenting its limitations rather than claiming perfect security or guaranteed anonymity.",
+        "wav":  "C:\\Users\\cheth\\Downloads\\Sharana\u0027s Project\\DataShadow_Video_Project\\audio\\scene_10.wav"
+    },
+    {
+        "id":  "scene_11",
+        "title":  "Measurable Impact",
+        "startSec":  270.545,
+        "endSec":  304.138,
+        "durationSec":  33.593,
+        "subtitle":  "Measured UTF-8 computation payloads against a 491 B baseline: Local 0 B (100%), Remote 187 B (61.9% reduction), Hybrid 158 B (67.8% reduction). Quantifies request-body size, not formal anonymity.",
+        "spoken":  "In the documented synthetic demonstration, the hypothetical full-profile request contains four hundred ninety one bytes. Local computation requires zero bytes of computation payload. The minimized remote request contains one hundred eighty seven bytes, while the hybrid request contains one hundred fifty eight bytes. These represent U T F eight payload reductions of one hundred percent, sixty-one point nine percent, and sixty-seven point eight percent respectively. These measurements quantify reduced request-body size, not formal anonymity or total network traffic.",
+        "wav":  "C:\\Users\\cheth\\Downloads\\Sharana\u0027s Project\\DataShadow_Video_Project\\audio\\scene_11.wav"
+    },
+    {
+        "id":  "scene_12",
+        "title":  "Scalability and Real-World Applications",
+        "startSec":  304.138,
+        "endSec":  328.318,
+        "durationSec":  24.18,
+        "subtitle":  "Modular TypeScript packages (privacy-engine, policy-engine, computation-engine) provide a foundation for future developer SDKs and SaaS integrations.",
+        "spoken":  "The modular TypeScript architecture separates privacy classification, policy evaluation, and computation logic into reusable workspace packages. This creates a foundation for future integration into web forms, educational platforms, financial tools, and Software as a Service applications. The same approach could evolve into a privacy-focused developer S D K and configurable policy platform.",
+        "wav":  "C:\\Users\\cheth\\Downloads\\Sharana\u0027s Project\\DataShadow_Video_Project\\audio\\scene_12.wav"
+    },
+    {
+        "id":  "scene_13",
+        "title":  "Professional Closing",
+        "startSec":  328.318,
+        "endSec":  343.964,
+        "durationSec":  15.646,
+        "subtitle":  "DataShadow Web: Privacy made visible. Process locally, share minimally, and verify the result. Thank you.",
+        "spoken":  "Data Shadow changes the question from how to protect all collected data, to why that data needs to be collected in the first place. Our project demonstrates a practical alternative: process locally, share minimally, and make privacy decisions visible. Thank you.",
+        "wav":  "C:\\Users\\cheth\\Downloads\\Sharana\u0027s Project\\DataShadow_Video_Project\\audio\\scene_13.wav"
+    }
+]

@@ -1,0 +1,132 @@
+﻿[
+    {
+        "id":  "scene_01",
+        "title":  "Opening Title \u0026 Presenter Introduction",
+        "source":  "Original user recording (Sharanagouda B)",
+        "startSec":  0,
+        "endSec":  23.448,
+        "durationSec":  23.448,
+        "subtitle":  "Hi, I am Sharanagouda B, final-year B.E. ECE student. I have developed DataShadow Web. Thank you.",
+        "wav":  "C:\\Users\\cheth\\Downloads\\Sharana\u0027s Project\\DataShadow_Video_Project\\audio\\final_scenes\\scene_01.wav"
+    },
+    {
+        "id":  "scene_02",
+        "title":  "Problem and Real-World Context",
+        "source":  "Local narration (Microsoft David Desktop)",
+        "startSec":  23.448,
+        "endSec":  55.852,
+        "durationSec":  32.404,
+        "subtitle":  "Centralized designs may send a complete profile even when a check only needs part of it. DataShadow asks: does the server need that information at all?",
+        "wav":  "C:\\Users\\cheth\\Downloads\\Sharana\u0027s Project\\DataShadow_Video_Project\\audio\\final_scenes\\scene_02.wav"
+    },
+    {
+        "id":  "scene_03",
+        "title":  "Introducing the Solution",
+        "source":  "Local narration (Microsoft David Desktop)",
+        "startSec":  55.852,
+        "endSec":  78.238,
+        "durationSec":  22.386,
+        "subtitle":  "DataShadow classifies sensitive fields in the browser and routes operations locally, remotely, or as a hybrid, sharing only approved representations.",
+        "wav":  "C:\\Users\\cheth\\Downloads\\Sharana\u0027s Project\\DataShadow_Video_Project\\audio\\final_scenes\\scene_03.wav"
+    },
+    {
+        "id":  "scene_04",
+        "title":  "Technical Architecture",
+        "source":  "Local narration (Microsoft David Desktop)",
+        "startSec":  78.238,
+        "endSec":  121.48,
+        "durationSec":  43.242,
+        "subtitle":  "React, TypeScript, and Vite classify P0-P4 fields. Web Workers run local logic; remote calls pass allowlist minimization, Fastify + Zod .strict(), and PostgreSQL/PGlite.",
+        "wav":  "C:\\Users\\cheth\\Downloads\\Sharana\u0027s Project\\DataShadow_Video_Project\\audio\\final_scenes\\scene_04.wav"
+    },
+    {
+        "id":  "scene_05",
+        "title":  "Website Walkthrough",
+        "source":  "Local narration (Microsoft David Desktop)",
+        "startSec":  121.48,
+        "endSec":  149.779,
+        "durationSec":  28.299,
+        "subtitle":  "The Privacy Lab makes classification, execution decisions, network requests, and reconstructed results visible without requiring an account.",
+        "wav":  "C:\\Users\\cheth\\Downloads\\Sharana\u0027s Project\\DataShadow_Video_Project\\audio\\final_scenes\\scene_05.wav"
+    },
+    {
+        "id":  "scene_06",
+        "title":  "Local Computation Demonstration",
+        "source":  "Local narration (Microsoft David Desktop)",
+        "startSec":  149.779,
+        "endSec":  177.163,
+        "durationSec":  27.384,
+        "subtitle":  "Local eligibility checking runs inside a browser Web Worker. Network inspection confirms 0 B of outbound computation API payload.",
+        "wav":  "C:\\Users\\cheth\\Downloads\\Sharana\u0027s Project\\DataShadow_Video_Project\\audio\\final_scenes\\scene_06.wav"
+    },
+    {
+        "id":  "scene_07",
+        "title":  "Minimized Remote Computation",
+        "source":  "Local narration (Microsoft David Desktop)",
+        "startSec":  177.163,
+        "endSec":  205.083,
+        "durationSec":  27.92,
+        "subtitle":  "Minimized remote recommendations send only age band, broad region, and interests (187 B), and the browser personalizes public resources locally.",
+        "wav":  "C:\\Users\\cheth\\Downloads\\Sharana\u0027s Project\\DataShadow_Video_Project\\audio\\final_scenes\\scene_07.wav"
+    },
+    {
+        "id":  "scene_08",
+        "title":  "Hybrid Computation and Reconstruction",
+        "source":  "Local narration (Microsoft David Desktop)",
+        "startSec":  205.083,
+        "endSec":  230.083,
+        "durationSec":  25,
+        "subtitle":  "Hybrid computation keeps private income and savings on-device while fetching public regional coefficients (158 B) to reconstruct target reserve locally.",
+        "wav":  "C:\\Users\\cheth\\Downloads\\Sharana\u0027s Project\\DataShadow_Video_Project\\audio\\final_scenes\\scene_08.wav"
+    },
+    {
+        "id":  "scene_09",
+        "title":  "Offline Functionality and Blocked Transmission",
+        "source":  "Local narration (Microsoft David Desktop)",
+        "startSec":  230.083,
+        "endSec":  254.568,
+        "durationSec":  24.485,
+        "subtitle":  "Offline mode keeps local computations running while remote calls defer cleanly. Policy rules block disallowed raw exports at 0 B.",
+        "wav":  "C:\\Users\\cheth\\Downloads\\Sharana\u0027s Project\\DataShadow_Video_Project\\audio\\final_scenes\\scene_09.wav"
+    },
+    {
+        "id":  "scene_10",
+        "title":  "Security and Verification",
+        "source":  "Local narration (Microsoft David Desktop)",
+        "startSec":  254.568,
+        "endSec":  286.972,
+        "durationSec":  32.404,
+        "subtitle":  "Security controls combine Zod .strict(), scrypt, HttpOnly cookies, CSRF protection, restricted SW caching, and automated privacy tests.",
+        "wav":  "C:\\Users\\cheth\\Downloads\\Sharana\u0027s Project\\DataShadow_Video_Project\\audio\\final_scenes\\scene_10.wav"
+    },
+    {
+        "id":  "scene_11",
+        "title":  "Measurable Impact",
+        "source":  "Local narration (Microsoft David Desktop)",
+        "startSec":  286.972,
+        "endSec":  317.201,
+        "durationSec":  30.229,
+        "subtitle":  "Measured UTF-8 computation payloads vs. 491 B baseline: Local 0 B (100%), Remote 187 B (61.9%), Hybrid 158 B (67.8% reduction).",
+        "wav":  "C:\\Users\\cheth\\Downloads\\Sharana\u0027s Project\\DataShadow_Video_Project\\audio\\final_scenes\\scene_11.wav"
+    },
+    {
+        "id":  "scene_12",
+        "title":  "Scalability and Real-World Applications",
+        "source":  "Local narration (Microsoft David Desktop)",
+        "startSec":  317.201,
+        "endSec":  337.687,
+        "durationSec":  20.486,
+        "subtitle":  "Modular TypeScript packages (privacy-engine, policy-engine, computation-engine) provide a foundation for future SDK and SaaS integrations.",
+        "wav":  "C:\\Users\\cheth\\Downloads\\Sharana\u0027s Project\\DataShadow_Video_Project\\audio\\final_scenes\\scene_12.wav"
+    },
+    {
+        "id":  "scene_13",
+        "title":  "Professional Closing",
+        "source":  "Local narration (Microsoft David Desktop)",
+        "startSec":  337.687,
+        "endSec":  352.564,
+        "durationSec":  14.877,
+        "subtitle":  "DataShadow Web: Process locally, share minimally, and make privacy decisions visible. Thank you.",
+        "wav":  "C:\\Users\\cheth\\Downloads\\Sharana\u0027s Project\\DataShadow_Video_Project\\audio\\final_scenes\\scene_13.wav"
+    }
+]

@@ -1,0 +1,233 @@
+WEBVTT
+
+1
+00:00:03.500 --> 00:00:10.780
+Hello everyone, I am Sharanagouda B, and today I am presenting my project DataShadow Web,
+
+2
+00:00:10.940 --> 00:00:16.100
+Zero-Trust Personal Data Architecture, developed under the Web Development track.
+
+3
+00:00:16.380 --> 00:00:21.080
+Now think about a website that only needs to check your age.
+
+4
+00:00:21.240 --> 00:00:26.460
+Many websites send your entire profile to a server that includes your name, birth
+
+5
+00:00:26.620 --> 00:00:28.540
+date, email and phone number.
+
+6
+00:00:28.700 --> 00:00:33.740
+Why send all of that when the check only needs one small fact.
+
+7
+00:00:33.900 --> 00:00:38.460
+Collecting extra data increases risk if a server is ever breached.
+
+8
+00:00:38.620 --> 00:00:44.060
+DataShadow asks a simple question: does the server really need this data at all?
+
+9
+00:00:44.340 --> 00:00:49.780
+Proposed solution: DataShadow reverses the usual way websites work.
+
+10
+00:00:49.940 --> 00:00:52.780
+First your browser checks which fields are sensitive.
+
+11
+00:00:52.940 --> 00:00:58.020
+Next our privacy policy engine decides where the work should happen.
+
+12
+00:00:58.180 --> 00:01:02.260
+That means local in your browser, remote on server or both.
+
+13
+00:01:02.420 --> 00:01:06.120
+If the server is needed we only send the minimum data required.
+
+14
+00:01:06.400 --> 00:01:09.120
+The frontend uses React, TypeScript, and Vite.
+
+15
+00:01:09.280 --> 00:01:14.480
+Inside the browser every field gets a sensitivity level from P0 to P4.
+
+16
+00:01:14.640 --> 00:01:17.740
+Unknown fields default to P3.
+
+17
+00:01:17.900 --> 00:01:19.200
+So nothing leaks by mistake.
+
+18
+00:01:19.360 --> 00:01:23.780
+A web worker runs local math in background without freezing the page.
+
+19
+00:01:23.940 --> 00:01:30.600
+When a server is needed, Fastify and Zod check every field strictly.
+
+20
+00:01:30.760 --> 00:01:37.260
+Our PostgreSQL database stores only public data and policies, never raw profiles.
+
+21
+00:01:37.420 --> 00:01:40.900
+Finally your browser combines the answer with your local data.
+
+22
+00:01:41.180 --> 00:01:44.060
+The home page explains the trust boundary right away.
+
+23
+00:01:44.220 --> 00:01:50.720
+You can inspect classification rules, adjust privacy policies, and open the Privacy Lab.
+
+24
+00:01:50.880 --> 00:01:55.940
+In Privacy Lab, you can see what stays on your device and what crosses the network.
+
+25
+00:01:56.100 --> 00:01:59.560
+And you can test everything without creating an account.
+
+26
+00:01:59.840 --> 00:02:03.300
+Here is our first live test, checking age eligibility.
+
+27
+00:02:03.460 --> 00:02:06.000
+We load a synthetic sample profile in the browser.
+
+28
+00:02:06.160 --> 00:02:12.520
+Because the check only needs birth date, the policy engine chooses local execution.
+
+29
+00:02:12.680 --> 00:02:17.320
+The web worker runs the calculation right on your device.
+
+30
+00:02:17.480 --> 00:02:18.680
+Look at the network inspector.
+
+31
+00:02:18.840 --> 00:02:21.880
+Zero bytes of computation data were sent to the server.
+
+32
+00:02:22.160 --> 00:02:25.700
+Sometimes an operation needs public resources from the server.
+
+33
+00:02:25.860 --> 00:02:28.320
+This is where data minimization helps.
+
+34
+00:02:28.480 --> 00:02:33.040
+Here the browser removes name, email, phone and exact birth date.
+
+35
+00:02:33.200 --> 00:02:37.680
+It sends only an age group, broad region and interest.
+
+36
+00:02:37.840 --> 00:02:39.460
+Just 187 bytes.
+
+37
+00:02:39.620 --> 00:02:45.300
+The server returns matching guides and the browser personalizes them locally.
+
+38
+00:02:45.580 --> 00:02:48.280
+Our third test is hybrid computation.
+
+39
+00:02:48.440 --> 00:02:52.160
+Here private income and savings stay on your device.
+
+40
+00:02:52.320 --> 00:02:57.820
+The server only receives a 158-byte request for public regional numbers.
+
+41
+00:02:57.980 --> 00:03:05.060
+Then browser-side reconstruction combines both parts locally to compute your savings target.
+
+42
+00:03:05.340 --> 00:03:07.580
+What happens if your internet goes down?
+
+43
+00:03:07.740 --> 00:03:11.340
+Because local checks run in the browser, they keep working offline.
+
+44
+00:03:11.500 --> 00:03:14.740
+Remote operations pause safely instead of faking a result.
+
+45
+00:03:14.900 --> 00:03:21.340
+Also if an operation tries to export raw personal data, the policy engine blocks it at zero bytes.
+
+46
+00:03:21.620 --> 00:03:25.720
+We do not trust a request just because it comes from our own frontend.
+
+47
+00:03:25.880 --> 00:03:33.840
+The backend checks every request with Zod, hashes optional passwords with scrypt, and blocks private caching.
+
+48
+00:03:34.000 --> 00:03:39.580
+Automated tests verify that raw personal fields never leak in compute requests.
+
+49
+00:03:39.740 --> 00:03:48.540
+On our security page, we clearly separate verified controls from planned audits without claiming perfect security.
+
+50
+00:03:48.820 --> 00:03:55.340
+A full 13-field profile is 491 bytes in UTF-8.
+
+51
+00:03:55.500 --> 00:03:58.900
+Local computation sends zero bytes, a 100% reduction.
+
+52
+00:03:59.060 --> 00:04:03.580
+Remote recommendation sends 187 bytes, a 61.9% reduction.
+
+53
+00:04:03.740 --> 00:04:08.800
+Hybrid estimation sends 158 bytes, that is a 67.8% reduction.
+
+54
+00:04:08.960 --> 00:04:14.840
+Note that smaller payloads reduce exposure, though they do not claim complete formal anonymity.
+
+55
+00:04:15.120 --> 00:04:24.320
+Because our privacy, policy, and computation engines are built as reusable TypeScript packages, teams can integrate them into other web apps.
+
+56
+00:04:24.480 --> 00:04:34.580
+In future, this architecture can support educational portals, finance tools, healthcare forms, and SaaS platforms through a developer SDK.
+
+57
+00:04:34.860 --> 00:04:42.080
+DataShadow shifts the question from how to protect collected data to why we collect it in the first place.
+
+58
+00:04:42.240 --> 00:04:46.460
+Process locally, share minimally, make privacy visible. Thank you.
